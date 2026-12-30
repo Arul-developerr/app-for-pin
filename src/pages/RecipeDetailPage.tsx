@@ -22,6 +22,7 @@ import {
   getRecipeBySlug,
   getRelatedRecipes,
 } from '../utils/recipeLogic';
+import { AffiliateBox } from '../components/AffiliateBox';
 import { BrandMark } from '../components/BrandMark';
 import { NutritionScaler } from '../components/NutritionScaler';
 import { RecipeCard } from '../components/RecipeCard';
@@ -667,6 +668,9 @@ export function RecipeDetailPage({ slug, onNavigate }: RecipeDetailPageProps) {
           </div>
         </section>
         )}
+
+        {/* Shop this recipe (Amazon Associates) */}
+        <AffiliateBox recipe={recipe} />
 
         {/* Author / E-E-A-T Kitchen Box */}
         <aside className="mt-10 flex flex-col gap-4 border border-[#0B4F3A]/14 bg-[#F7EED6]/60 p-5 sm:flex-row sm:items-center sm:p-6 no-print">

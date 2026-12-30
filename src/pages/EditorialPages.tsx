@@ -336,7 +336,11 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
       sections: [
         {
           heading: 'Affiliate Links',
-          body: 'Pages on Golden Fork Recipes may include affiliate links to kitchen tools, bakeware, or pantry staples we use and recommend. When you purchase through an affiliate link, Golden Fork Recipes may earn a small commission at no additional cost to you. Affiliate links are marked with rel="sponsored nofollow".',
+          body: 'Pages on Golden Fork Recipes may include affiliate links to kitchen tools, bakeware, or pantry staples we use and recommend. When you purchase through an affiliate link, Golden Fork Recipes may earn a small commission at no additional cost to you. Affiliate links are marked with rel="sponsored nofollow noopener" and a disclosure appears directly above them on the page.',
+        },
+        {
+          heading: 'Amazon Associates',
+          body: 'Golden Fork Recipes is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, Golden Fork Recipes earns from qualifying purchases made through links on this site (Associates tag: goldenforkrec-20) — at no extra cost to you. Amazon links on recipe pages open Amazon search results so you can choose the size and brand that fit your kitchen; we do not display Amazon prices or availability, which can change at any time.',
         },
         {
           heading: 'Display Advertising',
