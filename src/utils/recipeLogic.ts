@@ -2,11 +2,119 @@ import { BRAND_CONFIG, getCategoryName } from '../data/categories';
 import type {
   CategorySlug,
   MealType,
+  NutritionEstimate,
   Recipe,
   RecipeFilterState,
   RouteMatch,
   UnitSystem,
 } from '../types/recipe';
+
+export interface MacroMetric {
+  raw: string;
+  value: number;
+  unit: string;
+}
+
+export interface MacroSplit {
+  proteinPct: number;
+  carbsPct: number;
+  fatPct: number;
+}
+
+export interface ScaledNutritionResult {
+  calories: MacroMetric;
+  protein: MacroMetric;
+  carbs: MacroMetric;
+  fat: MacroMetric;
+  scaleFactor: number;
+  displayLabel: string;
+  macroSplit: MacroSplit;
+}
+
+export function parseNutritionNumber(raw: string): { value: number; unit: string } {
+  const match = raw.trim().match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
+  if (!match) {
+    return { value: 0, unit: '' };
+  }
+  return {
+    value: Number(match[1]),
+    unit: match[2].trim(),
+  };
+}
+
+function formatScaledValue(value: number, unit: string): string {
+  const isKcal = unit.toLowerCase().includes('kcal') || unit.toLowerCase() === 'cal';
+  const rounded = isKcal ? Math.round(value) : Math.round(value * 10) / 10;
+  const formatted = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace(/\.0$/, '');
+  return unit ? `${formatted} ${unit}` : formatted;
+}
+
+export function computeMacroSplit(proteinGrams: number, carbsGrams: number, fatGrams: number): MacroSplit {
+  const pCal = Math.max(0, proteinGrams) * 4;
+  const cCal = Math.max(0, carbsGrams) * 4;
+  const fCal = Math.max(0, fatGrams) * 9;
+  const total = pCal + cCal + fCal;
+  if (total <= 0) {
+    return { proteinPct: 0, carbsPct: 0, fatPct: 0 };
+  }
+  const proteinPct = Math.round((pCal / total) * 100);
+  const carbsPct = Math.round((cCal / total) * 100);
+  const fatPct = Math.max(0, 100 - proteinPct - carbsPct);
+  return { proteinPct, carbsPct, fatPct };
+}
+
+/**
+ * Recalculates recipe nutrition macros for either:
+ * - 'serving': one portion when the cooked batch (baseServings * batchMultiplier) is split across `portionCount` portions
+ * - 'batch': total combined macros across the entire scaled recipe batch (baseServings * batchMultiplier)
+ */
+export function scaleNutrition(
+  nutrition: NutritionEstimate,
+  options: {
+    baseServings: number;
+    batchMultiplier: number;
+    portionCount: number;
+    view: 'serving' | 'batch';
+  }
+): ScaledNutritionResult {
+  const safeBase = Math.max(1, options.baseServings);
+  const safeBatch = Math.max(0.25, options.batchMultiplier);
+  const totalRecipeServings = safeBase * safeBatch;
+  const safePortions = Math.max(1, options.portionCount);
+
+  const scaleFactor =
+    options.view === 'batch' ? totalRecipeServings : totalRecipeServings / safePortions;
+
+  const scaleField = (raw: string): MacroMetric => {
+    const parsed = parseNutritionNumber(raw);
+    const scaled = parsed.value * scaleFactor;
+    return {
+      value: Math.round(scaled * 10) / 10,
+      unit: parsed.unit,
+      raw: formatScaledValue(scaled, parsed.unit),
+    };
+  };
+
+  const calories = scaleField(nutrition.calories);
+  const protein = scaleField(nutrition.protein);
+  const carbs = scaleField(nutrition.carbs);
+  const fat = scaleField(nutrition.fat);
+
+  const displayLabel =
+    options.view === 'batch'
+      ? `Full batch (${formatQuantity(totalRecipeServings)} servings)`
+      : `Per serving (1 of ${safePortions})`;
+
+  return {
+    calories,
+    protein,
+    carbs,
+    fat,
+    scaleFactor,
+    displayLabel,
+    macroSplit: computeMacroSplit(protein.value, carbs.value, fat.value),
+  };
+}
 
 /**
  * Returns only published (non-draft) recipes sorted newest first.
@@ -25,15 +133,22 @@ export function getFeaturedRecipes(recipes: Recipe[]): Recipe[] {
   return getPublishedRecipes(recipes).filter((recipe) => recipe.featured);
 }
 
+function matchesCategory(recipe: Recipe, categorySlug: string): boolean {
+  return (
+    recipe.category === categorySlug ||
+    Boolean(recipe.secondaryCategories?.includes(categorySlug as CategorySlug))
+  );
+}
+
 export function getRecipesByCategory(recipes: Recipe[], categorySlug: string): Recipe[] {
-  return getPublishedRecipes(recipes).filter((recipe) => recipe.category === categorySlug);
+  return getPublishedRecipes(recipes).filter((recipe) => matchesCategory(recipe, categorySlug));
 }
 
 export function filterRecipes(recipes: Recipe[], filters: RecipeFilterState): Recipe[] {
   const query = filters.q.trim().toLowerCase();
 
   return getPublishedRecipes(recipes).filter((recipe) => {
-    if (filters.category && recipe.category !== filters.category) return false;
+    if (filters.category && !matchesCategory(recipe, filters.category)) return false;
     if (filters.mealType && recipe.mealType !== filters.mealType) return false;
     if (filters.diet && !recipe.diet.includes(filters.diet)) return false;
     if (filters.maxTime !== null && recipe.totalTime > filters.maxTime) return false;
@@ -90,6 +205,7 @@ export function getRelatedRecipes(recipes: Recipe[], target: Recipe, limit = 4):
   const scored = candidates.map((candidate) => {
     let score = 0;
     if (candidate.category === target.category) score += 5;
+    if (matchesCategory(candidate, target.category)) score += 2;
     if (candidate.mainIngredient === target.mainIngredient) score += 3;
     if (candidate.mealType === target.mealType) score += 2;
     const sharedTags = candidate.tags.filter((t) => target.tags.includes(t)).length;
@@ -133,16 +249,54 @@ function parseMixedNumber(raw: string): number | null {
   return Number.isFinite(num) ? num : null;
 }
 
-function formatQuantity(value: number): string {
-  const rounded = Math.round(value * 100) / 100;
-  if (Number.isInteger(rounded)) return String(rounded);
-  if (Math.abs(rounded - 0.25) < 0.03) return '1/4';
-  if (Math.abs(rounded - 0.33) < 0.03) return '1/3';
-  if (Math.abs(rounded - 0.5) < 0.03) return '1/2';
-  if (Math.abs(rounded - 0.67) < 0.03) return '2/3';
-  if (Math.abs(rounded - 0.75) < 0.03) return '3/4';
-  if (Math.abs(rounded - 1.5) < 0.03) return '1 1/2';
-  return rounded.toFixed(1).replace(/\.0$/, '');
+export function formatPublishedDate(isoDate: string): string {
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return isoDate;
+  const [, year, month, day] = match;
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  return date.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+const UNICODE_FRACTIONS: Array<[number, string]> = [
+  [0, ''],
+  [0.125, '⅛'],
+  [0.25, '¼'],
+  [1 / 3, '⅓'],
+  [0.5, '½'],
+  [2 / 3, '⅔'],
+  [0.75, '¾'],
+  [1, ''],
+];
+
+export function formatQuantity(value: number): string {
+  const whole = Math.floor(value + 0.04);
+  const remainder = Math.max(0, value - whole);
+
+  let bestFrac = '';
+  let bestDiff = Infinity;
+  for (const [target, glyph] of UNICODE_FRACTIONS) {
+    const diff = Math.abs(remainder - target);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestFrac = glyph;
+    }
+  }
+
+  if (bestDiff <= 0.055) {
+    if (remainder >= 0.945) {
+      return String(whole + 1);
+    }
+    if (whole === 0 && bestFrac) return bestFrac;
+    if (bestFrac) return `${whole}${bestFrac}`;
+    return String(whole);
+  }
+
+  return (Math.round(value * 100) / 100).toString();
 }
 
 /**
@@ -217,8 +371,8 @@ export function buildRecipeJsonLd(recipe: Recipe, canonicalUrl: string): Record<
     image: imageList,
     author: {
       '@type': 'Organization',
-      name: BRAND_CONFIG.name,
-      url: BRAND_CONFIG.siteUrl,
+      name: BRAND_CONFIG.authorName,
+      url: `${BRAND_CONFIG.siteUrl}/about/`,
     },
     datePublished: recipe.date,
     prepTime: toIsoDuration(recipe.prepTime),
@@ -248,6 +402,23 @@ export function buildRecipeJsonLd(recipe: Recipe, canonicalUrl: string): Record<
   }
 
   return payload;
+}
+
+export function buildFaqJsonLd(
+  faqs: Array<{ question: string; answer: string }>
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
 }
 
 export function buildBreadcrumbJsonLd(
@@ -285,6 +456,7 @@ export function parseRoute(pathname: string): RouteMatch {
   if (normalized === '/') return { page: 'home' };
   if (normalized === '/recipes') return { page: 'archive' };
   if (normalized === '/about') return { page: 'about' };
+  if (normalized === '/contact') return { page: 'contact' };
   if (normalized === '/privacy') return { page: 'privacy' };
   if (normalized === '/terms') return { page: 'terms' };
   if (normalized === '/disclosure') return { page: 'disclosure' };

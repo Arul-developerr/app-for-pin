@@ -18,13 +18,13 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Brand column */}
           <div className="lg:col-span-4">
             <div className="flex items-center">
-              <BrandMark size={74} onDark />
+              <BrandMark size={48} onDark />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#FFF8E7]/82">
               {BRAND_CONFIG.tagline}. US measurements first, practical weeknight steps, and every
               Pinterest Pin paired with its own printable recipe page.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col items-start gap-2.5">
               <a
                 href={BRAND_CONFIG.pinterestUrl}
                 target="_blank"
@@ -32,6 +32,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="inline-flex items-center gap-2 border-b border-[#E8B85C] pb-1 text-sm font-medium text-[#E8B85C] hover:text-[#FFF8E7] hover:border-[#FFF8E7] transition-colors"
               >
                 Pinterest {BRAND_CONFIG.pinterestHandle}
+              </a>
+              <a
+                href={`mailto:${BRAND_CONFIG.contactEmail}`}
+                className="text-xs text-[#FFF8E7]/78 hover:text-[#E8B85C] transition-colors"
+              >
+                {BRAND_CONFIG.contactEmail}
               </a>
             </div>
           </div>
@@ -78,6 +84,15 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="text-[#FFF8E7]/86 hover:text-[#E8B85C] transition-colors"
                 >
                   About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact/"
+                  onClick={(e) => linkTo(e, '/contact/')}
+                  className="text-[#FFF8E7]/86 hover:text-[#E8B85C] transition-colors"
+                >
+                  Contact
                 </a>
               </li>
               <li>

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CookieBanner } from './components/CookieBanner';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ArchivePage } from './pages/ArchivePage';
 import { CategoryPage } from './pages/CategoryPage';
-import { AboutPage, LegalPage, NotFoundPage } from './pages/EditorialPages';
+import { AboutPage, ContactPage, LegalPage, NotFoundPage } from './pages/EditorialPages';
 import { HomePage } from './pages/HomePage';
 import { RecipeDetailPage } from './pages/RecipeDetailPage';
 import { parseRoute } from './utils/recipeLogic';
@@ -62,13 +63,15 @@ export default function App() {
           <RecipeDetailPage slug={route.slug} onNavigate={navigate} />
         )}
         {route.page === 'about' && <AboutPage onNavigate={navigate} />}
-        {route.page === 'privacy' && <LegalPage type="privacy" />}
-        {route.page === 'terms' && <LegalPage type="terms" />}
-        {route.page === 'disclosure' && <LegalPage type="disclosure" />}
+        {route.page === 'contact' && <ContactPage onNavigate={navigate} />}
+        {route.page === 'privacy' && <LegalPage type="privacy" onNavigate={navigate} />}
+        {route.page === 'terms' && <LegalPage type="terms" onNavigate={navigate} />}
+        {route.page === 'disclosure' && <LegalPage type="disclosure" onNavigate={navigate} />}
         {route.page === 'not-found' && <NotFoundPage onNavigate={navigate} />}
       </main>
 
       <Footer onNavigate={navigate} />
+      <CookieBanner onNavigate={navigate} />
     </div>
   );
 }

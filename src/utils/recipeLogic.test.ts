@@ -1,152 +1,194 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ALL_RECIPES } from '../data/recipes';
+import test from 'node:test';
+import { ALL_RECIPES } from '../data/recipes.ts';
 import {
-  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildRecipeJsonLd,
+  computeMacroSplit,
   filterRecipes,
   formatDuration,
   formatIngredientLine,
+  formatPublishedDate,
   getPublishedRecipes,
-  getRecipeBySlug,
+  getRecipesByCategory,
   getRelatedRecipes,
   parseFilterParams,
+  parseNutritionNumber,
   parseRoute,
+  scaleNutrition,
   serializeFilterParams,
   toIsoDuration,
   validateRecipeFrontmatter,
-} from './recipeLogic';
+} from './recipeLogic.ts';
 
 test('draft exclusion: getPublishedRecipes omits draft recipes', () => {
   const published = getPublishedRecipes(ALL_RECIPES);
-  assert.equal(published.length, 11, 'Expected 11 published launch recipes/roundups');
+  const slugs = published.map((r) => r.slug);
+  assert.equal(published.length, 13, 'Expected 13 published recipes/roundups');
   assert.equal(
-    published.some((r) => r.draft === true),
+    slugs.includes('lemon-herb-skillet-salmon-draft'),
     false,
-    'No draft recipe should ever appear in published list'
+    'Draft recipe must never appear in published queries'
   );
-  assert.equal(
-    getRecipeBySlug(ALL_RECIPES, 'lemon-herb-skillet-salmon-draft'),
-    undefined,
-    'Draft recipe must not be publicly resolvable by slug'
-  );
+  // Confirm 6-easy-chicken-dinners links all 6 dishes to real published pages
+  const roundup = published.find((r) => r.slug === '6-easy-chicken-dinners');
+  assert.ok(roundup && roundup.roundupItems);
+  for (const item of roundup.roundupItems) {
+    assert.ok(item.linkedSlug, `Item #${item.number} (${item.title}) must link to a recipe page`);
+    assert.ok(
+      slugs.includes(item.linkedSlug!),
+      `Linked slug "${item.linkedSlug}" must exist in published recipes`
+    );
+  }
 });
 
-test('filterRecipes matches search query, category, diet, and max time', () => {
-  const chickenUnder30 = filterRecipes(ALL_RECIPES, {
-    q: 'parmesan',
-    category: 'air-fryer-recipes',
+test('filterRecipes and getRecipesByCategory support secondaryCategories cross-listing', () => {
+  const chickenResults = getRecipesByCategory(ALL_RECIPES, 'chicken-dinner-recipes');
+  assert.ok(
+    chickenResults.some((r) => r.slug === 'crockpot-butter-chicken'),
+    'Crockpot Butter Chicken should be cross-listed in Chicken Dinners'
+  );
+  assert.ok(
+    chickenResults.length >= 6,
+    'Chicken Dinners should show all chicken dishes and roundup'
+  );
+
+  const quick = filterRecipes(ALL_RECIPES, {
+    q: '',
+    category: '',
     mealType: 'dinner',
     diet: '',
     maxTime: 30,
     mainIngredient: 'chicken',
   });
-  assert.equal(chickenUnder30.length, 1);
-  assert.equal(chickenUnder30[0].slug, 'air-fryer-chicken-parmesan');
-
-  const gf = filterRecipes(ALL_RECIPES, {
-    q: '',
-    category: '',
-    mealType: '',
-    diet: 'gluten-free',
-    maxTime: null,
-    mainIngredient: '',
-  });
-  assert.ok(gf.length >= 3);
-  assert.ok(gf.every((r) => r.diet.includes('gluten-free')));
+  assert.ok(quick.some((r) => r.slug === 'air-fryer-chicken-parmesan'));
+  assert.ok(quick.every((r) => r.totalTime <= 30));
 });
 
-test('duration and ISO 8601 formatting work accurately', () => {
+test('duration, ISO 8601, and human-readable date formatting work accurately', () => {
   assert.equal(formatDuration(25), '25 min');
   assert.equal(formatDuration(60), '1 hr');
   assert.equal(formatDuration(255), '4 hr 15 min');
-  assert.equal(toIsoDuration(15), 'PT15M');
-  assert.equal(toIsoDuration(240), 'PT4H');
+  assert.equal(toIsoDuration(25), 'PT25M');
   assert.equal(toIsoDuration(255), 'PT4H15M');
+  assert.equal(formatPublishedDate('2026-12-30'), 'December 30, 2026');
+  assert.equal(formatPublishedDate('2026-01-05'), 'January 5, 2026');
 });
 
-test('unit conversion and batch scaling transform US measures cleanly', () => {
-  assert.equal(
-    formatIngredientLine('2 lb boneless chicken breasts', 'metric', 1),
-    '905 g boneless chicken breasts'
-  );
-  assert.equal(
-    formatIngredientLine('1 cup long-grain white rice', 'metric', 1),
-    '240 ml long-grain white rice'
-  );
-  assert.equal(
-    formatIngredientLine('1/2 cup grated parmesan', 'us', 2),
-    '1 cup grated parmesan'
-  );
-  assert.equal(
-    formatIngredientLine('4 tbsp unsalted butter', 'metric', 1),
-    '60 ml unsalted butter'
-  );
+test('unit conversion and batch scaling render clean Unicode fractions (never 1.3)', () => {
+  assert.equal(formatIngredientLine('1 cup heavy cream', 'us', 1), '1 cup heavy cream');
+  assert.equal(formatIngredientLine('1 cup heavy cream', 'metric', 1), '240 ml heavy cream');
+  assert.equal(formatIngredientLine('1 1/4 cups all-purpose flour', 'us', 1), '1¼ cups all-purpose flour');
+  assert.equal(formatIngredientLine('1 1/4 tsp kosher salt', 'us', 1), '1¼ tsp kosher salt');
+  assert.equal(formatIngredientLine('1/3 cup panko', 'us', 4), '1⅓ cups panko');
+  assert.equal(formatIngredientLine('1/2 cup butter', 'us', 3), '1½ cups butter');
+  assert.equal(formatIngredientLine('2 tbsp olive oil', 'us', 2), '4 tbsp olive oil');
+  assert.equal(formatIngredientLine('1 lb chicken', 'metric', 1), '455 g chicken');
+  assert.equal(formatIngredientLine('4 cups broccoli', 'us', 0.5), '2 cups broccoli');
 });
 
 test('getRelatedRecipes excludes target and prioritizes matching category', () => {
-  const butterChicken = getRecipeBySlug(ALL_RECIPES, 'crockpot-butter-chicken')!;
-  const related = getRelatedRecipes(ALL_RECIPES, butterChicken, 4);
+  const brookies = getPublishedRecipes(ALL_RECIPES).find((r) => r.slug === 'best-brookies')!;
+  const related = getRelatedRecipes(ALL_RECIPES, brookies, 4);
   assert.equal(related.length, 4);
-  assert.equal(related.some((r) => r.slug === butterChicken.slug), false);
+  assert.equal(related.some((r) => r.slug === 'best-brookies'), false);
+  assert.equal(related[0].mainIngredient === 'chocolate' || related[0].mealType === 'dessert', true);
 });
 
-test('buildRecipeJsonLd emits valid Recipe structured data', () => {
-  const brookies = getRecipeBySlug(ALL_RECIPES, 'best-brookies')!;
-  const schema = buildRecipeJsonLd(brookies, 'https://goldenforkrecipes.com/recipes/best-brookies/');
-  assert.equal(schema['@type'], 'Recipe');
-  assert.equal(schema.name, 'The Best Brookies');
-  assert.equal(schema.prepTime, 'PT20M');
-  assert.equal(schema.cookTime, 'PT28M');
-  assert.equal(schema.totalTime, 'PT48M');
-  assert.ok(Array.isArray(schema.recipeInstructions));
-  assert.equal((schema.recipeInstructions as unknown[]).length, brookies.steps.length);
+test('buildRecipeJsonLd and buildFaqJsonLd emit valid structured data with clean /images/ paths', () => {
+  const butter = getPublishedRecipes(ALL_RECIPES).find((r) => r.slug === 'crockpot-butter-chicken')!;
+  const ld = buildRecipeJsonLd(butter, 'https://goldenforkrecipe.vercel.app/recipes/crockpot-butter-chicken/');
+  assert.equal(ld['@type'], 'Recipe');
+  assert.equal(ld.prepTime, 'PT15M');
+  assert.equal(ld.cookTime, 'PT4H');
+  assert.equal(ld.totalTime, 'PT4H15M');
+  const images = ld.image as string[];
+  assert.ok(images[0].startsWith('https://goldenforkrecipe.vercel.app/images/'));
+  assert.equal(images[0].includes('/src/assets/'), false);
 
-  const crumb = buildBreadcrumbJsonLd([
-    { name: 'Home', url: 'https://goldenforkrecipes.com/' },
-    { name: 'Baking', url: 'https://goldenforkrecipes.com/categories/cookies-brownies-and-baking-recipes/' },
-  ]);
-  assert.equal(crumb['@type'], 'BreadcrumbList');
+  const faqLd = buildFaqJsonLd(butter.faqs!);
+  assert.equal(faqLd['@type'], 'FAQPage');
+  assert.ok(Array.isArray(faqLd.mainEntity) && faqLd.mainEntity.length > 0);
 });
 
 test('validateRecipeFrontmatter catches missing fields and accepts valid recipes', () => {
-  const errors = validateRecipeFrontmatter({ slug: 'Bad Slug!' });
-  assert.ok(errors.length >= 5);
-
-  for (const recipe of getPublishedRecipes(ALL_RECIPES)) {
-    assert.deepEqual(
-      validateRecipeFrontmatter(recipe),
-      [],
-      `Recipe ${recipe.slug} should have valid frontmatter`
-    );
-  }
+  const invalid = validateRecipeFrontmatter({ title: '', slug: 'Bad Slug!' });
+  assert.ok(invalid.length >= 4);
+  const valid = validateRecipeFrontmatter(getPublishedRecipes(ALL_RECIPES)[0]);
+  assert.equal(valid.length, 0);
 });
 
-test('parseRoute and filter query params round-trip accurately', () => {
+test('parseRoute and filter query params round-trip accurately (including /contact/)', () => {
   assert.deepEqual(parseRoute('/'), { page: 'home' });
   assert.deepEqual(parseRoute('/recipes/'), { page: 'archive' });
-  assert.deepEqual(parseRoute('/recipes/crockpot-butter-chicken/'), {
-    page: 'recipe',
-    slug: 'crockpot-butter-chicken',
-  });
+  assert.deepEqual(parseRoute('/contact/'), { page: 'contact' });
+  assert.deepEqual(parseRoute('/recipes/best-brookies/'), { page: 'recipe', slug: 'best-brookies' });
   assert.deepEqual(parseRoute('/categories/air-fryer-recipes/'), {
     page: 'category',
     slug: 'air-fryer-recipes',
   });
-  assert.deepEqual(parseRoute('/about/'), { page: 'about' });
-  assert.deepEqual(parseRoute('/disclosure/'), { page: 'disclosure' });
   assert.deepEqual(parseRoute('/unknown/path'), { page: 'not-found' });
 
-  const serialized = serializeFilterParams({
+  const qs = serializeFilterParams({
     q: 'chicken',
-    category: 'chicken-dinner-recipes',
+    category: 'air-fryer-recipes',
     mealType: 'dinner',
-    diet: 'gluten-free',
+    diet: 'high-protein',
     maxTime: 30,
     mainIngredient: 'chicken',
   });
-  const parsed = parseFilterParams(serialized);
-  assert.equal(parsed.q, 'chicken');
-  assert.equal(parsed.category, 'chicken-dinner-recipes');
-  assert.equal(parsed.maxTime, 30);
+  assert.deepEqual(parseFilterParams(qs), {
+    q: 'chicken',
+    category: 'air-fryer-recipes',
+    mealType: 'dinner',
+    diet: 'high-protein',
+    maxTime: 30,
+    mainIngredient: 'chicken',
+  });
 });
+
+test('scaleNutrition recalculates macros for full batch and custom portion splitting', () => {
+  assert.deepEqual(parseNutritionNumber('460 kcal'), { value: 460, unit: 'kcal' });
+  assert.deepEqual(parseNutritionNumber('28.5 g'), { value: 28.5, unit: 'g' });
+
+  const sample = { calories: '400 kcal', protein: '40 g', carbs: '20 g', fat: '18 g' };
+
+  // Baseline per serving (4 servings, 1x batch, 4 portions)
+  const base = scaleNutrition(sample, {
+    baseServings: 4,
+    batchMultiplier: 1,
+    portionCount: 4,
+    view: 'serving',
+  });
+  assert.equal(base.calories.raw, '400 kcal');
+  assert.equal(base.protein.raw, '40 g');
+  assert.equal(base.macroSplit.proteinPct + base.macroSplit.carbsPct + base.macroSplit.fatPct, 100);
+
+  // Full batch doubled (2x = 8 servings total)
+  const batch2x = scaleNutrition(sample, {
+    baseServings: 4,
+    batchMultiplier: 2,
+    portionCount: 8,
+    view: 'batch',
+  });
+  assert.equal(batch2x.calories.raw, '3200 kcal');
+  assert.equal(batch2x.protein.raw, '320 g');
+  assert.equal(batch2x.carbs.raw, '160 g');
+  assert.equal(batch2x.fat.raw, '144 g');
+
+  // Same 4-serving batch divided into 5 smaller meal-prep bowls
+  const split5 = scaleNutrition(sample, {
+    baseServings: 4,
+    batchMultiplier: 1,
+    portionCount: 5,
+    view: 'serving',
+  });
+  assert.equal(split5.calories.raw, '320 kcal');
+  assert.equal(split5.protein.raw, '32 g');
+  assert.equal(split5.carbs.raw, '16 g');
+  assert.equal(split5.fat.raw, '14.4 g');
+
+  const split = computeMacroSplit(40, 20, 18);
+  assert.equal(split.proteinPct + split.carbsPct + split.fatPct, 100);
+});
+

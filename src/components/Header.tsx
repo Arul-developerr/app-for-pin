@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Dinners', href: '/categories/easy-dinner-recipes/' },
   { label: 'Desserts', href: '/categories/easy-dessert-recipes/' },
   { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export function Header({ currentPath, onNavigate }: HeaderProps) {
@@ -26,7 +27,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#0B4F3A]/12 bg-[#FFF8E7]/95 backdrop-blur-sm no-print">
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-8 px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
         {/* Zone 1: Brand logo */}
         <a
           href="/"
@@ -34,7 +35,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           aria-label="Golden Fork Recipes home"
           className="flex shrink-0 items-center py-1 hover:opacity-90 transition-opacity"
         >
-          <BrandMark size={58} />
+          <BrandMark size={44} />
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}

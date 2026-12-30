@@ -58,11 +58,12 @@
 .cookbook-dropcap::first-letter {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 3.15rem;
+  font-size: 3.05rem;
   line-height: 0.85;
   float: left;
-  margin-right: 0.5rem;
-  margin-top: 0.25rem;
+  margin-right: 0.65rem;
+  padding-right: 0.08rem;
+  margin-top: 0.22rem;
   color: #0B4F3A;
 }
 

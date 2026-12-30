@@ -11,7 +11,7 @@ interface RecipeVisualProps {
 }
 
 function getThumbnailSrc(url: string): string | undefined {
-  if (url.startsWith('/src/assets/images/') && url.endsWith('.webp') && !url.endsWith('-480.webp')) {
+  if (url.startsWith('/images/') && url.endsWith('.webp') && !url.endsWith('-480.webp')) {
     return `${url.slice(0, -5)}-480.webp`;
   }
   return undefined;

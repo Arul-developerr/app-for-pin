@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BRAND_CONFIG, CATEGORIES, getCategoryBySlug } from '../data/categories';
+import { CATEGORIES, getCategoryBySlug } from '../data/categories';
 import { ALL_RECIPES } from '../data/recipes';
 import { getRecipesByCategory } from '../utils/recipeLogic';
 import { RecipeCard } from '../components/RecipeCard';
@@ -86,15 +86,15 @@ export function CategoryPage({ slug, onNavigate }: CategoryPageProps) {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-6 text-xs font-medium text-[#52524E]">
             <span className="tabular-nums">
-              {recipes.length} published {recipes.length === 1 ? 'page' : 'pages'}
+              {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'} on site
             </span>
             <a
-              href={BRAND_CONFIG.pinterestUrl}
+              href={category.pinterestBoardUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#0B4F3A] underline underline-offset-4 decoration-[#E8B85C] hover:text-[#D95336]"
             >
-              View on Pinterest {BRAND_CONFIG.pinterestHandle}
+              View full Pinterest board
             </a>
           </div>
         </div>

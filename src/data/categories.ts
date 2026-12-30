@@ -1,14 +1,23 @@
 import type { Category, CategorySlug } from '../types/recipe';
 
+const envSiteUrl =
+  typeof import.meta !== 'undefined' &&
+  (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL;
+
 export const BRAND_CONFIG = {
   name: 'Golden Fork Recipes',
   tagline: 'Easy dinners, desserts & baking for busy home cooks',
-  siteUrl: 'https://goldenforkrecipes.com',
+  siteUrl: (envSiteUrl || 'https://goldenforkrecipe.vercel.app').replace(/\/+$/, ''),
   pinterestUrl: 'https://www.pinterest.com/goldenforkrecipesdaily/',
   pinterestHandle: '@goldenforkrecipesdaily',
   pinterestDisplayName: 'Golden Fork Recipes | Easy Dinner & Dessert Recipes',
   contactEmail: 'hello@goldenforkrecipes.com',
-  heroImage: '/src/assets/images/hero_editorial_spread_1798600654091.webp',
+  authorName: 'Golden Fork Test Kitchen',
+  authorRole: 'Recipe Development & Editorial Team',
+  authorBio:
+    'Every recipe is written for busy US home cooks using everyday supermarket staples, volume-first US measurements with Metric equivalents, and oven/internal temperatures verified for consistent weeknight results.',
+  heroImage: '/images/hero-editorial-spread.webp',
+  heroOgImage: '/images/hero-editorial-spread-og.jpg',
 };
 
 export const CATEGORIES: Category[] = [
@@ -22,6 +31,8 @@ export const CATEGORIES: Category[] = [
     boardOrder: 1,
     posterTheme: 'forest',
     accentLine: 'Weeknight staples',
+    pinterestBoardUrl:
+      'https://www.pinterest.com/goldenforkrecipesdaily/easy-dinner-recipes-for-busy-weeknights/',
   },
   {
     slug: 'chicken-dinner-recipes',
@@ -33,6 +44,7 @@ export const CATEGORIES: Category[] = [
     boardOrder: 2,
     posterTheme: 'cream',
     accentLine: 'Juicy everyday mains',
+    pinterestBoardUrl: 'https://www.pinterest.com/goldenforkrecipesdaily/chicken-dinner-recipes/',
   },
   {
     slug: 'ground-beef-dinner-recipes',
@@ -44,6 +56,8 @@ export const CATEGORIES: Category[] = [
     boardOrder: 3,
     posterTheme: 'tomato',
     accentLine: 'Hearty family plates',
+    pinterestBoardUrl:
+      'https://www.pinterest.com/goldenforkrecipesdaily/ground-beef-dinner-recipes/',
   },
   {
     slug: 'crockpot-and-one-pot-meals',
@@ -55,6 +69,8 @@ export const CATEGORIES: Category[] = [
     boardOrder: 4,
     posterTheme: 'forest',
     accentLine: 'Low effort, rich flavor',
+    pinterestBoardUrl:
+      'https://www.pinterest.com/goldenforkrecipesdaily/crockpot-and-one-pot-meals/',
   },
   {
     slug: 'healthy-dinner-recipes',
@@ -66,6 +82,7 @@ export const CATEGORIES: Category[] = [
     boardOrder: 5,
     posterTheme: 'cream',
     accentLine: 'Balanced & bright',
+    pinterestBoardUrl: 'https://www.pinterest.com/goldenforkrecipesdaily/healthy-dinner-recipes/',
   },
   {
     slug: 'air-fryer-recipes',
@@ -77,6 +94,7 @@ export const CATEGORIES: Category[] = [
     boardOrder: 6,
     posterTheme: 'tomato',
     accentLine: 'Fast & golden crisp',
+    pinterestBoardUrl: 'https://www.pinterest.com/goldenforkrecipesdaily/air-fryer-recipes/',
   },
   {
     slug: 'easy-dessert-recipes',
@@ -88,6 +106,7 @@ export const CATEGORIES: Category[] = [
     boardOrder: 7,
     posterTheme: 'espresso',
     accentLine: 'Simple sweet finishes',
+    pinterestBoardUrl: 'https://www.pinterest.com/goldenforkrecipesdaily/easy-dessert-recipes/',
   },
   {
     slug: 'cookies-brownies-and-baking-recipes',
@@ -99,6 +118,8 @@ export const CATEGORIES: Category[] = [
     boardOrder: 8,
     posterTheme: 'espresso',
     accentLine: 'Warm from the oven',
+    pinterestBoardUrl:
+      'https://www.pinterest.com/goldenforkrecipesdaily/cookies-brownies-and-baking-recipes/',
   },
 ];
 

@@ -21,6 +21,7 @@ export interface Category {
   boardOrder: number;
   posterTheme: 'forest' | 'cream' | 'tomato' | 'espresso';
   accentLine: string;
+  pinterestBoardUrl: string;
 }
 
 export interface IngredientGroup {
@@ -59,6 +60,7 @@ export interface Recipe {
   featured: boolean;
   isRoundup?: boolean;
   category: CategorySlug;
+  secondaryCategories?: CategorySlug[];
   tags: string[];
   mealType: MealType;
   diet: string[];
@@ -103,6 +105,7 @@ export interface RouteMatch {
     | 'recipe'
     | 'category'
     | 'about'
+    | 'contact'
     | 'privacy'
     | 'terms'
     | 'disclosure'

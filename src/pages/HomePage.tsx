@@ -127,7 +127,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="relative h-full min-h-[260px] overflow-hidden border border-[#0B4F3A]/12 bg-[#F7EED6]">
               <img
                 src={BRAND_CONFIG.heroImage}
-                srcSet="/src/assets/images/hero_editorial_spread_1798600654091-640.webp 640w, /src/assets/images/hero_editorial_spread_1798600654091.webp 1200w"
+                srcSet="/images/hero-editorial-spread-640.webp 640w, /images/hero-editorial-spread.webp 1200w"
                 sizes="(max-width: 1024px) 100vw, 560px"
                 alt="Editorial overhead table spread with creamy butter chicken, crispy chicken parmesan, and fudgy chocolate chip brookies on warm cream linen"
                 width={1200}
@@ -309,7 +309,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <div className="mt-5 flex items-center justify-between border-t border-[#0B4F3A]/10 pt-3 text-xs font-medium text-[#0B4F3A]">
                   <span className="tabular-nums">
-                    {count} {count === 1 ? 'recipe' : 'recipes'}
+                    {count} {count === 1 ? 'recipe' : 'recipes'} on site
                   </span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
