@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #0B4F3A;
+  --color-forest-deep: #073829;
+  --color-gold: #E8B85C;
+  --color-gold-muted: #C9963B;
+  --color-cream: #FFF8E7;
+  --color-cream-soft: #F7EED6;
+  --color-cream-card: #FFFCF4;
+  --color-tomato: #D95336;
+  --color-tomato-deep: #B84229;
+  --color-charcoal: #222222;
+  --color-ink-muted: #52524E;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-rule {
+  border-color: rgba(11, 79, 58, 0.14);
+}
+
+.cookbook-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 3.15rem;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.5rem;
+  margin-top: 0.25rem;
+  color: #0B4F3A;
+}
+
+/* Reserved zero-CLS ad slot styling when monetisation is later enabled */
+.ad-slot-reserved {
+  display: none;
+}
+
+/* Print-friendly Recipe Card */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-recipe-card {
+    border: 1px solid #222222 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    background: #ffffff !important;
+    padding: 20px !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Golden Fork Recipes",
+  "description": "Easy dinners, desserts, and baking recipes for busy home cooks. Every Pinterest Pin paired with its own fast, printable recipe page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
