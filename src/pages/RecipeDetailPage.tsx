@@ -74,9 +74,14 @@ export function RecipeDetailPage({ slug, onNavigate }: RecipeDetailPageProps) {
   if (!recipe) {
     return (
       <div className="mx-auto max-w-3xl px-5 py-20 text-center">
+        <SeoHead
+          title="Recipe Not Found | Golden Fork Recipes"
+          description="Search Golden Fork Recipes or browse our eight recipe boards."
+          canonicalPath="/404"
+        />
         <h1 className="font-serif text-3xl font-bold text-[#0B4F3A]">Recipe not found</h1>
         <p className="mt-3 text-sm text-[#52524E]">
-          This recipe may still be a draft awaiting approval or the URL may have moved.
+          This recipe may have moved or is no longer available.
         </p>
         <button
           type="button"

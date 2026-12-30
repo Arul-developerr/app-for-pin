@@ -21,8 +21,14 @@ function getLocationState(): LocationState {
   return { pathname: window.location.pathname, search: window.location.search };
 }
 
-export default function App() {
-  const [location, setLocation] = useState<LocationState>(getLocationState);
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps = {}) {
+  const [location, setLocation] = useState<LocationState>(() =>
+    initialPath ? { pathname: initialPath, search: '' } : getLocationState()
+  );
 
   useEffect(() => {
     const onPopState = () => {

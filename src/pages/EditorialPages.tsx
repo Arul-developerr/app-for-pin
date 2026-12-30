@@ -480,8 +480,8 @@ export function NotFoundPage({ onNavigate }: NavProps) {
           That page isn’t on the menu
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#52524E]">
-          The recipe link may have moved or may still be in draft review. Search below or explore
-          our recipe boards.
+          The recipe link may have moved or is no longer available. Search below or explore our
+          recipe boards.
         </p>
 
         <form onSubmit={handleSearch} className="mx-auto mt-8 flex max-w-md gap-2">

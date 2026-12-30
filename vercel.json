@@ -1,11 +1,5 @@
 {
   "trailingSlash": true,
-  "rewrites": [
-    {
-      "source": "/((?!images/|assets/|favicon\\.ico|favicon\\.svg|robots\\.txt|sitemap\\.xml).*)",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/images/(.*)",
