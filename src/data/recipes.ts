@@ -26,7 +26,7 @@ export const ALL_RECIPES: Recipe[] = [
     cookTime: 240,
     totalTime: 255,
     servings: 6,
-    heroImage: '/src/assets/images/crockpot_butter_chicken_1798600654904.jpg',
+    heroImage: '/src/assets/images/crockpot_butter_chicken_1798600654904.webp',
     heroAlt: 'Creamy crockpot butter chicken swirled with cream and cilantro beside basmati rice and garlic naan',
     pinTitle: 'Crockpot Butter Chicken | Easy Slow Cooker Dinner Recipe',
     pinDescription:
@@ -121,7 +121,7 @@ export const ALL_RECIPES: Recipe[] = [
     cookTime: 15,
     totalTime: 25,
     servings: 4,
-    heroImage: '/src/assets/images/air_fryer_chicken_parm_1798600655853.jpg',
+    heroImage: '/src/assets/images/air_fryer_chicken_parm_1798600655853.webp',
     heroAlt: 'Crispy golden air fryer chicken parmesan cutlets topped with melted mozzarella, marinara, and basil leaves',
     pinTitle: 'Air Fryer Crispy Chicken Parmesan | 25-Minute Dinner',
     pinDescription:
@@ -202,7 +202,7 @@ export const ALL_RECIPES: Recipe[] = [
     cookTime: 25,
     totalTime: 35,
     servings: 4,
-    heroImage: '/src/assets/images/garlic_parmesan_chicken_potatoes_1798600655963.jpg',
+    heroImage: '/src/assets/images/garlic_parmesan_chicken_potatoes_1798600655963.webp',
     heroAlt: 'One-pan garlic parmesan chicken bites and crispy roasted baby potatoes in a cast iron skillet',
     pinTitle: 'Garlic Parmesan Chicken and Potatoes | Easy One-Pan Dinner',
     pinDescription:
@@ -283,7 +283,7 @@ export const ALL_RECIPES: Recipe[] = [
     cookTime: 30,
     totalTime: 45,
     servings: 6,
-    heroImage: '/src/assets/images/cheesy_ground_beef_rice_1798600656519.jpg',
+    heroImage: '/src/assets/images/cheesy_ground_beef_rice_1798600656519.webp',
     heroAlt: 'Bubbling cheesy ground beef and rice casserole in a ceramic baking dish with melted cheddar and scallions',
     pinTitle: 'Cheesy Ground Beef and Rice Casserole | Cozy Family Dinner',
     pinDescription:
@@ -365,7 +365,7 @@ export const ALL_RECIPES: Recipe[] = [
     cookTime: 28,
     totalTime: 48,
     servings: 16,
-    heroImage: '/src/assets/images/best_brookies_stack_1798600657535.jpg',
+    heroImage: '/src/assets/images/best_brookies_stack_1798600657535.webp',
     heroAlt: 'Stack of thick fudgy brookies showing dark brownie bottom layer and chewy chocolate chip cookie top with flaky salt',
     pinTitle: 'The Best Brookies | Fudgy Brownie + Chewy Cookie Bars',
     pinDescription:
@@ -454,7 +454,7 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Crispy oven-baked chicken, broccoli & lemon carrots on one sheet pan.',
     posterTheme: 'cream',
     posterStat: '32 min · 1 pan',
-    heroImage: '/src/assets/images/parmesan_chicken_sheet_pan_1798601742567.jpg',
+    heroImage: '/src/assets/images/parmesan_chicken_sheet_pan_1798601742567.webp',
     heroAlt: 'Golden parmesan and herb-crusted chicken breasts roasted on a parchment-lined sheet pan with charred broccoli florets, caramelized carrots, fresh lemon halves, and brass tongs',
     pinTitle: 'Parmesan Crusted Chicken Sheet Pan Dinner | Healthy Weeknight Meal',
     pinDescription:
@@ -539,7 +539,7 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Buttery graham crust, melted chocolate & toasted marshmallow topping.',
     posterTheme: 'espresso',
     posterStat: '37 min · 16 bars',
-    heroImage: '/src/assets/images/smore_bars_dessert_1798601196481.jpg',
+    heroImage: '/src/assets/images/smore_bars_dessert_1798601196481.webp',
     heroAlt:
       "Thick baked S'more Bars on crinkled parchment showing buttery graham cracker crust, melted milk chocolate, and toasted marshmallow swirls",
     pinTitle: "S'more Bars | Gooey Baked Campfire Dessert Recipe",
@@ -623,7 +623,7 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Six dependable weeknight mains using everyday chicken & pantry staples.',
     posterTheme: 'forest',
     posterStat: '6 Recipes',
-    heroImage: '/src/assets/images/six_chicken_dinners_spread_1798601743165.jpg',
+    heroImage: '/src/assets/images/six_chicken_dinners_spread_1798601743165.webp',
     heroAlt: 'Overhead spread of easy weeknight chicken dinners including creamy Tuscan spinach skillet chicken, roasted herb chicken thighs with baby potatoes and asparagus, garlic herb chicken bites, and crispy lemon chicken cutlets',
     pinTitle: '6 Easy Chicken Dinners for Busy Weeknights',
     pinDescription:
@@ -730,7 +730,7 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Budget-friendly casseroles, one-pan skillets & cozy comfort plates.',
     posterTheme: 'tomato',
     posterStat: '6 Recipes',
-    heroImage: '/src/assets/images/six_ground_beef_dinners_spread_1798601743364.jpg',
+    heroImage: '/src/assets/images/six_ground_beef_dinners_spread_1798601743364.webp',
     heroAlt: "Overhead spread of comforting ground beef family dinners including a cheesy taco pasta skillet with avocado, baked tomato beef ziti with melted mozzarella, savory beef rice bowl with soft-boiled egg, and skillet shepherd's pie with mashed potatoes",
     pinTitle: '6 Ground Beef Dinner Recipes for Easy Family Meals',
     pinDescription:
@@ -832,7 +832,7 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Crowd-pleasing bars, warm brownies & simple treats for any table.',
     posterTheme: 'espresso',
     posterStat: '6 Recipes',
-    heroImage: '/src/assets/images/easy_desserts_collection_1798601194408.jpg',
+    heroImage: '/src/assets/images/easy_desserts_collection_1798601194408.webp',
     heroAlt:
       'Overhead assortment of easy homemade desserts including fudge brownies, chocolate chip cookies, apple cinnamon crisp, and lemon cheesecake cups',
     pinTitle: '6 Easy Dessert Recipes Everyone Will Love',
@@ -935,7 +935,7 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'A full month of stress-free weeknight dinners across five kitchen styles.',
     posterTheme: 'forest',
     posterStat: '35 Ideas',
-    heroImage: '/src/assets/images/easy_dinner_recipes_spread_1798601195191.jpg',
+    heroImage: '/src/assets/images/easy_dinner_recipes_spread_1798601195191.webp',
     heroAlt:
       'Overhead spread of easy weeknight dinners including creamy tomato tortellini, lemon garlic shrimp pasta, sheet pan fajita chicken, and crisp green salad',
     pinTitle: '35 Easy Dinner Recipes for Busy Weeknights',

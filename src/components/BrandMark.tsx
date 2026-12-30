@@ -4,9 +4,11 @@ interface BrandMarkProps {
   onDark?: boolean;
 }
 
-export const BRAND_LOGO_SRC = '/assets/aistudio/image_4f58f22a.png';
+export const BRAND_LOGO_SRC = '/assets/golden-fork-logo.webp';
 
 export function BrandMark({ size = 48, className = '', onDark = false }: BrandMarkProps) {
+  const width = Math.round(size * 1.5);
+
   if (onDark) {
     return (
       <span
@@ -15,8 +17,11 @@ export function BrandMark({ size = 48, className = '', onDark = false }: BrandMa
         <img
           src={BRAND_LOGO_SRC}
           alt="Golden Fork Recipes logo"
+          width={width}
+          height={size}
           style={{ height: size, width: 'auto' }}
           className="block object-contain brightness-[1.03] contrast-[1.04]"
+          loading="lazy"
           decoding="async"
         />
       </span>
@@ -27,8 +32,12 @@ export function BrandMark({ size = 48, className = '', onDark = false }: BrandMa
     <img
       src={BRAND_LOGO_SRC}
       alt="Golden Fork Recipes logo"
+      width={width}
+      height={size}
       style={{ height: size, width: 'auto' }}
       className={`block shrink-0 object-contain mix-blend-multiply brightness-[1.03] contrast-[1.05] ${className}`}
+      loading="eager"
+      fetchPriority="high"
       decoding="async"
     />
   );

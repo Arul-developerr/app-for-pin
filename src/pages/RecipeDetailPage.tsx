@@ -271,7 +271,12 @@ export function RecipeDetailPage({ slug, onNavigate }: RecipeDetailPageProps) {
         {/* Hero Photograph / Cookbook Poster */}
         <figure className="mt-8">
           <div className="overflow-hidden border border-[#0B4F3A]/12 bg-[#FFFCF4]">
-            <RecipeVisual recipe={recipe} aspect="4/3" priority />
+            <RecipeVisual
+              recipe={recipe}
+              aspect="4/3"
+              priority
+              sizes="(max-width: 1024px) 100vw, 900px"
+            />
           </div>
           <figcaption className="mt-2.5 text-xs italic text-[#52524E]">{recipe.heroAlt}</figcaption>
         </figure>

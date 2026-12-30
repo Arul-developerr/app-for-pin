@@ -8,7 +8,7 @@ export const BRAND_CONFIG = {
   pinterestHandle: '@goldenforkrecipesdaily',
   pinterestDisplayName: 'Golden Fork Recipes | Easy Dinner & Dessert Recipes',
   contactEmail: 'hello@goldenforkrecipes.com',
-  heroImage: '/src/assets/images/hero_editorial_spread_1798600654091.jpg',
+  heroImage: '/src/assets/images/hero_editorial_spread_1798600654091.webp',
 };
 
 export const CATEGORIES: Category[] = [

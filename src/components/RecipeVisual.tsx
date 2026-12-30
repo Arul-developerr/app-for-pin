@@ -6,7 +6,15 @@ interface RecipeVisualProps {
   recipe: Recipe;
   aspect?: '4/3' | '16/9';
   priority?: boolean;
+  sizes?: string;
   className?: string;
+}
+
+function getThumbnailSrc(url: string): string | undefined {
+  if (url.startsWith('/src/assets/images/') && url.endsWith('.webp') && !url.endsWith('-480.webp')) {
+    return `${url.slice(0, -5)}-480.webp`;
+  }
+  return undefined;
 }
 
 const POSTER_STYLES = {
@@ -48,21 +56,28 @@ export function RecipeVisual({
   recipe,
   aspect = '4/3',
   priority = false,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px',
   className = '',
 }: RecipeVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const aspectClass = aspect === '16/9' ? 'aspect-[16/9]' : 'aspect-[4/3]';
 
   if (recipe.heroImage && !imgFailed) {
+    const thumbSrc = getThumbnailSrc(recipe.heroImage);
+    const srcSet = thumbSrc ? `${thumbSrc} 480w, ${recipe.heroImage} 960w` : undefined;
+
     return (
       <div className={`relative w-full overflow-hidden bg-[#F7EED6] ${aspectClass} ${className}`}>
         <img
           src={recipe.heroImage}
+          srcSet={srcSet}
+          sizes={srcSet ? sizes : undefined}
           alt={recipe.heroAlt}
-          width={1200}
-          height={aspect === '16/9' ? 675 : 900}
+          width={960}
+          height={aspect === '16/9' ? 540 : 720}
           loading={priority ? 'eager' : 'lazy'}
-          decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"

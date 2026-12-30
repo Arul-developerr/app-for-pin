@@ -127,11 +127,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="relative h-full min-h-[260px] overflow-hidden border border-[#0B4F3A]/12 bg-[#F7EED6]">
               <img
                 src={BRAND_CONFIG.heroImage}
+                srcSet="/src/assets/images/hero_editorial_spread_1798600654091-640.webp 640w, /src/assets/images/hero_editorial_spread_1798600654091.webp 1200w"
+                sizes="(max-width: 1024px) 100vw, 560px"
                 alt="Editorial overhead table spread with creamy butter chicken, crispy chicken parmesan, and fudgy chocolate chip brookies on warm cream linen"
-                width={1280}
-                height={720}
+                width={1200}
+                height={670}
                 loading="eager"
-                decoding="sync"
+                fetchPriority="high"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
