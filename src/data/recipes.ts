@@ -1072,7 +1072,9 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Sweet-tangy caramelized glaze over juicy baked chicken thighs.',
     posterTheme: 'cream',
     posterStat: '30 min · 1 pan',
-    heroAlt: 'Editorial cookbook cover card for Honey Mustard Chicken Thighs',
+    heroImage: '/images/honey-mustard-chicken-thighs.webp',
+    heroAlt:
+      'Golden caramelized honey mustard chicken thighs with whole-grain mustard seeds, fresh thyme sprigs, and a roasted lemon half in a cream ceramic baking dish',
     pinTitle: 'Honey Mustard Chicken Thighs | 30-Minute Easy Dinner',
     pinDescription:
       'Caramelized Dijon and honey glaze baked over juicy chicken thighs with garlic and fresh thyme. Simple 5-ingredient sauce, ready in 30 minutes.',
@@ -1151,7 +1153,9 @@ export const ALL_RECIPES: Recipe[] = [
     posterSubtitle: 'Sun-dried tomatoes, spinach & garlic cream sauce in one skillet.',
     posterTheme: 'forest',
     posterStat: '25 min · 1 skillet',
-    heroAlt: 'Editorial cookbook cover card for Creamy Tuscan Skillet Chicken',
+    heroImage: '/images/creamy-tuscan-skillet-chicken.webp',
+    heroAlt:
+      'Golden seared chicken cutlets simmering in creamy garlic-parmesan Tuscan sauce with sun-dried tomatoes and baby spinach in a cast iron skillet beside sourdough bread',
     pinTitle: 'Creamy Tuscan Skillet Chicken | 25-Minute One-Pan Meal',
     pinDescription:
       'Restaurant-style seared chicken in a silky garlic, parmesan, spinach, and sun-dried tomato cream sauce. Ready in one skillet in 25 minutes.',
