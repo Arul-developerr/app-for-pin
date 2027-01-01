@@ -101,6 +101,24 @@ const PICKS_BY_SLUG: Record<string, AffiliatePick[]> = {
     pick('Creamy peanut butter', 'Smooth base and glossy chocolate top.', 'creamy peanut butter'),
     pick('Semi-sweet chocolate chips', 'Melts smooth for that shiny top layer.', 'semi sweet chocolate chips'),
   ],
+  'lemon-herb-salmon-sheet-pan-dinner': [
+    pick('Large rimmed sheet pan', 'Room for salmon and vegetables in one layer.', 'rimmed baking sheet pan large'),
+    pick('Parchment paper sheets', 'No sticking, faster washing up.', 'parchment paper sheets baking'),
+    pick('Instant-read thermometer', 'Salmon at a perfect 145°F, never dry.', 'instant read meat thermometer'),
+    pick('Lemon juicer', 'Every drop of juice, zero seeds.', 'lemon juicer handheld'),
+  ],
+  'crockpot-chicken-tortilla-soup': [
+    pick('6-quart slow cooker', 'Set it in the morning, eat at night.', '6 quart slow cooker programmable'),
+    pick('Tortilla strip topper', 'The crunchy finish every bowl wants.', 'tortilla strips salad topper'),
+    pick('Avocado slicer', 'Neat avocado cubes in seconds.', 'avocado slicer tool'),
+    pick('Freezer soup containers', 'Freeze half the pot for a busy night.', 'freezer soup containers'),
+  ],
+  'greek-yogurt-banana-bread': [
+    pick('9x5 loaf pan', 'Tall, even slices every bake.', '9x5 loaf pan'),
+    pick('Parchment loaf liners', 'Lift the loaf out cleanly, no tearing.', 'parchment loaf pan liners'),
+    pick('Potato masher', 'Mashes ripe bananas in seconds.', 'potato masher stainless steel'),
+    pick('Cooling rack', 'Crisp bottom, no soggy loaf.', 'cooling rack baking'),
+  ],
 };
 
 /** Sensible category-level picks (also used for roundups). */
