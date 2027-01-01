@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { CookieBanner } from './components/CookieBanner';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -78,6 +79,7 @@ export default function App({ initialPath }: AppProps = {}) {
 
       <Footer onNavigate={navigate} />
       <CookieBanner onNavigate={navigate} />
+      <Analytics />
     </div>
   );
 }
