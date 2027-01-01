@@ -83,6 +83,24 @@ const PICKS_BY_SLUG: Record<string, AffiliatePick[]> = {
     pick('Microplane grater', 'Parmesan that melts right into the sauce.', 'microplane grater'),
     pick('Instant-read thermometer', 'Tender chicken, cooked through.', 'instant read meat thermometer'),
   ],
+  'cheesy-baked-spinach-artichoke-dip': [
+    pick('1-quart ceramic baking dish', 'Bubbles evenly, goes straight to the table.', '1 quart ceramic baking dish'),
+    pick('Silicone spatula set', 'Folds the dip together, scrapes every bit.', 'silicone spatula set'),
+    pick('Tortilla chip serving bowl', 'A wide bowl made for scooping.', 'chip and dip serving bowl'),
+    pick('Garlic press', 'Fresh garlic in seconds, no sticky fingers.', 'garlic press stainless steel'),
+  ],
+  'honey-garlic-air-fryer-chicken-wings': [
+    pick('Basket air fryer', 'Crispy wings without deep frying.', 'air fryer basket 5 quart'),
+    pick('Instant-read thermometer', 'Wings done at 165°F, every time.', 'instant read meat thermometer'),
+    pick('Raw honey', 'The sticky-sweet heart of the glaze.', 'raw honey'),
+    pick('Silicone tongs', 'Flip and toss wings without tearing skin.', 'silicone tongs'),
+  ],
+  'no-bake-chocolate-peanut-butter-bars': [
+    pick('9x9 metal baking pan', 'Even layers, clean bar slices.', '9x9 metal baking pan'),
+    pick('Parchment paper sheets', 'Lift the whole slab out, zero sticking.', 'parchment paper sheets baking'),
+    pick('Creamy peanut butter', 'Smooth base and glossy chocolate top.', 'creamy peanut butter'),
+    pick('Semi-sweet chocolate chips', 'Melts smooth for that shiny top layer.', 'semi sweet chocolate chips'),
+  ],
 };
 
 /** Sensible category-level picks (also used for roundups). */
