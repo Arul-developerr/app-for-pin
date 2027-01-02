@@ -1810,7 +1810,7 @@ export const ALL_RECIPES: Recipe[] = [
     pinDescription:
       'High-Protein Chicken Meal Prep Bowls with paprika chicken, quinoa, roasted sweet potato, and broccoli, finished with a lemon Greek yogurt sauce. One cook makes four lunches or dinners for the week. Save this healthy meal prep idea and follow Golden Fork Recipes for more easy weeknight dinners.',
     pinBoard: 'Chicken Dinner Recipes',
-    pinUrl: '',
+    pinUrl: 'https://www.pinterest.com/pin/258605203600630901/',
     intro: [
       'January meal planning works best when one good cook covers several days, and these high-protein chicken meal prep bowls do exactly that. Paprika-spiced chicken, fluffy quinoa, roasted sweet potato, and broccoli are portioned into four containers, ready for lunches or easy dinners.',
       'A quick lemon Greek yogurt sauce keeps everything bright, and fresh cherry tomatoes, avocado, and lemon wedges go on at serving time so each bowl tastes freshly made, not reheated.',
@@ -1913,7 +1913,7 @@ export const ALL_RECIPES: Recipe[] = [
     pinDescription:
       'Lean Ground Beef Stuffed Peppers filled with rice, tomatoes, and melted mozzarella. Budget-friendly, vegetable-packed, and freezer-friendly — comfort food that fits a fresh-start week. Save this easy family dinner and follow Golden Fork Recipes for more weeknight favorites.',
     pinBoard: 'Ground Beef Dinner Recipes',
-    pinUrl: '',
+    pinUrl: 'https://www.pinterest.com/pin/258605203600630962/',
     intro: [
       'Stuffed peppers are the kind of comfort food that still fits a fresh-start week. Lean ground beef, rice, and tomatoes fill sweet bell peppers, with just enough mozzarella on top to make them feel like a proper family dinner.',
       'They are budget-friendly, packed with vegetables, and freezer-friendly too — assemble a double batch and a future busy night is already handled.',
@@ -2005,7 +2005,7 @@ export const ALL_RECIPES: Recipe[] = [
     pinDescription:
       'Air Fryer Crispy Brussels Sprouts with deep golden, charred edges in just 15 minutes, plus an optional honey-balsamic finish. An easy healthy side dish that converts sprout skeptics. Save this recipe and follow Golden Fork Recipes for more simple sides and dinners.',
     pinBoard: 'Air Fryer Recipes',
-    pinUrl: '',
+    pinUrl: 'https://www.pinterest.com/pin/258605203600631011/',
     intro: [
       'The air fryer was made for Brussels sprouts. Halved sprouts tossed with olive oil and simple seasonings come out with deep golden, charred outer leaves and tender centres in about 15 minutes — no oven, no fuss.',
       'Finish them with a warm honey-balsamic drizzle and a little Parmesan, or keep them simple with lemon. Either way, this is the side dish that converts sprout skeptics.',
