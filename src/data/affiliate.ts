@@ -119,6 +119,24 @@ const PICKS_BY_SLUG: Record<string, AffiliatePick[]> = {
     pick('Potato masher', 'Mashes ripe bananas in seconds.', 'potato masher stainless steel'),
     pick('Cooling rack', 'Crisp bottom, no soggy loaf.', 'cooling rack baking'),
   ],
+  'high-protein-chicken-meal-prep-bowls': [
+    pick('Glass meal prep containers', 'Four neat bowls, sealed and stackable.', 'glass meal prep containers with lids'),
+    pick('Instant-read thermometer', 'Chicken done at 165°F, every time.', 'instant read meat thermometer'),
+    pick('Large rimmed sheet pan', 'Room for sweet potato and broccoli in one layer.', 'rimmed baking sheet pan large'),
+    pick('Quinoa', 'The fluffy, protein-rich base for every bowl.', 'quinoa grain'),
+  ],
+  'lean-ground-beef-stuffed-peppers': [
+    pick('Ceramic baking dish', 'Holds six peppers upright, oven to table.', 'ceramic baking dish 9x13'),
+    pick('Instant-read thermometer', 'Beef filling cooked through, checked.', 'instant read meat thermometer'),
+    pick('Bell pepper corer', 'Clean pepper prep in seconds.', 'bell pepper corer vegetable prep'),
+    pick('Freezer-safe storage containers', 'Freeze a second batch for a busy night.', 'freezer safe storage containers'),
+  ],
+  'air-fryer-crispy-brussels-sprouts': [
+    pick('Parchment air fryer liners', 'Easier cleanup, still crispy.', 'air fryer parchment paper liners'),
+    pick('Balsamic glaze', 'Sweet-tangy drizzle, ready to pour.', 'balsamic glaze'),
+    pick('Paring knife set', 'Trim and halve sprouts fast.', 'paring knife set'),
+    pick('Silicone tongs', 'Shake and serve without scratching the basket.', 'silicone tongs'),
+  ],
 };
 
 /** Sensible category-level picks (also used for roundups). */
